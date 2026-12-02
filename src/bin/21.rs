@@ -30,7 +30,7 @@ static KEYPAD_COORDINATES: LazyLock<HashMap<(usize, usize), char>> = LazyLock::n
         ((2, 0), '1'),
         ((2, 1), '2'),
         ((2, 2), '3'),
-        // void is purposfully omitted
+        // void is purposefully omitted
         ((3, 1), '0'),
         ((3, 2), 'A'),
     ];
@@ -47,7 +47,7 @@ static KEYPAD_ALL_PATHS: KeypadPaths = LazyLock::new(|| calculate_all_paths(&KEY
 // +---+---+---+
 static ARROW_COORDINATES: LazyLock<HashMap<(usize, usize), char>> = LazyLock::new(|| {
     let map = [
-        // void is purposfully omitted
+        // void is purposefully omitted
         ((0, 1), '^'),
         ((0, 2), 'A'),
         ((1, 0), '<'),
