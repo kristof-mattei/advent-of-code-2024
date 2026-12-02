@@ -1,6 +1,6 @@
 use advent_of_code::{PartSolution, Parts};
 
-advent_of_code::solution!("3,4,3,1,7,6,5,6,0", 775_457_178);
+advent_of_code::solution!("3,4,3,1,7,6,5,6,0", 109_019_930_331_546_u64);
 
 #[derive(Clone, Copy)]
 enum OpCode {
