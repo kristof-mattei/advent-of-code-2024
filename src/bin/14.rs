@@ -125,7 +125,11 @@ fn find_with_lowest_variance(input: &str) -> PartSolution {
     min.0.into()
 }
 
-#[expect(clippy::cast_precision_loss, reason = "Within bounds")]
+#[expect(
+    clippy::as_conversions,
+    clippy::cast_precision_loss,
+    reason = "Within bounds"
+)]
 fn variance(robots: &[Robot]) -> f64 {
     let positions: Vec<_> = robots
         .iter()
@@ -191,37 +195,31 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
+        use advent_of_code_2024::shared::solution::read_file_examples;
+        use advent_of_code_2024::test_part_1;
 
-        use crate::{DAY, Solution, calculate_safety_factor};
+        use crate::{DAY, calculate_safety_factor};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                214_400_550,
-                (Solution {}).part_1(&read_file("inputs", &DAY))
-            );
+            test_part_1!(214_400_550);
         }
 
         #[test]
         fn example() {
             assert_eq!(
                 12,
-                calculate_safety_factor(&read_file("examples", &DAY), 11, 7)
+                calculate_safety_factor(&read_file_examples(&DAY), 11, 7)
             );
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::test_part_2;
 
         #[test]
         fn outcome() {
-            assert_eq!(8149, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(8149);
         }
     }
 }

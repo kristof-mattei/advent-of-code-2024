@@ -46,7 +46,7 @@ fn parse_input(input: &str) -> Vec<Coordinates> {
         .map(|l| l.chars().map(|c| c.try_into().unwrap()).collect::<Vec<_>>())
         .collect::<Vec<_>>();
 
-    let grid = Grid::new(parsed);
+    let grid = Grid::new(parsed).unwrap_or_else(|_| panic!("Row length differs"));
 
     let start = grid
         .row_column_index_value_iter()
@@ -204,39 +204,36 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
+        use advent_of_code_2024::shared::solution::read_file_examples;
+        use advent_of_code_2024::test_part_1;
 
-        use crate::{DAY, Solution, count_cheats};
+        use crate::{DAY, count_cheats};
 
         #[test]
         fn outcome() {
-            assert_eq!(1511, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(1511);
         }
 
         #[test]
         fn example() {
-            assert_eq!(1, count_cheats(&read_file("examples", &DAY), 64, 2));
+            assert_eq!(1, count_cheats(&read_file_examples(&DAY), 64, 2));
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
+        use advent_of_code_2024::shared::solution::read_file_examples;
+        use advent_of_code_2024::test_part_2;
 
-        use crate::{DAY, Solution, count_cheats};
+        use crate::{DAY, count_cheats};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                1_020_507_usize,
-                (Solution {}).part_2(&read_file("inputs", &DAY))
-            );
+            test_part_2!(1_020_507_usize);
         }
 
         #[test]
         fn example() {
-            assert_eq!(3, count_cheats(&read_file("examples", &DAY), 75, 20));
+            assert_eq!(3, count_cheats(&read_file_examples(&DAY), 75, 20));
         }
     }
 }

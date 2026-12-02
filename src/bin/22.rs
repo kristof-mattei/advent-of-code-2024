@@ -61,12 +61,8 @@ fn calculate_secret_sum(input: &str) -> PartSolution {
     sum.into()
 }
 
-#[expect(
-    clippy::cast_possible_truncation,
-    reason = "We select the last digit, so our range is 0 -> 9"
-)]
 fn banana_price(secret: u64) -> u8 {
-    (secret - ((secret / 10) * 10)) as u8
+    u8::try_from(secret - ((secret / 10) * 10)).expect("A single digit fits in `u8`")
 }
 
 fn calculate_banana_price_combos(mut secret: u64) -> HashMap<[i8; 4], u8> {
@@ -81,8 +77,7 @@ fn calculate_banana_price_combos(mut secret: u64) -> HashMap<[i8; 4], u8> {
 
         let banana_price = banana_price(secret);
 
-        #[expect(clippy::cast_possible_wrap, reason = "Banana price is 0 -> 9")]
-        let diff = banana_price as i8 - last_banana_price as i8;
+        let diff = banana_price.cast_signed() - last_banana_price.cast_signed();
 
         last_banana_price = banana_price;
 
@@ -139,25 +134,18 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
-        use crate::{DAY, Solution, calculate_new_secret, mix, prune};
+        use crate::{calculate_new_secret, mix, prune};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                17_262_627_539_u64,
-                (Solution {}).part_1(&read_file("inputs", &DAY))
-            );
+            test_part_1!(17_262_627_539_u64);
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                37_327_623,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_1!(37_327_623, 1);
         }
 
         #[test]
@@ -188,14 +176,13 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
-        use crate::{DAY, Solution, calculate_banana_price_combos};
+        use crate::calculate_banana_price_combos;
 
         #[test]
         fn outcome() {
-            assert_eq!(1986, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(1986);
         }
 
         #[test]
@@ -205,10 +192,7 @@ mod test {
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                23,
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_2!(23, 2);
         }
     }
 }

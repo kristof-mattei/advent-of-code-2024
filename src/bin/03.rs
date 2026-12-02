@@ -103,39 +103,30 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                183_380_722,
-                (Solution {}).part_1(&read_file("inputs", &DAY))
-            );
+            test_part_1!(183_380_722);
         }
 
         #[test]
         fn example() {
-            assert_eq!(161, (Solution {}).part_1(&read_file("examples", &DAY)));
+            test_example_part_1!(161);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(82_733_683, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(82_733_683);
         }
 
         #[test]
         fn example() {
-            assert_eq!(161, (Solution {}).part_2(&read_file("examples", &DAY)));
+            test_example_part_2!(161);
         }
     }
 }

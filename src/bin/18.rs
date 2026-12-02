@@ -113,7 +113,7 @@ struct Node {
     cost: u32,
 }
 
-impl std::cmp::PartialEq for Node {
+impl PartialEq for Node {
     fn eq(&self, other: &Self) -> bool {
         self.coordinates == other.coordinates
     }
@@ -125,13 +125,13 @@ impl std::hash::Hash for Node {
     }
 }
 
-impl std::cmp::Ord for Node {
+impl Ord for Node {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         self.cost.cmp(&other.cost).reverse()
     }
 }
 
-impl std::cmp::PartialOrd for Node {
+impl PartialOrd for Node {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         Some(self.cmp(other))
     }
@@ -141,10 +141,12 @@ fn distance(_map: &Grid<Cell>, _c: Coordinates, _n: Coordinates) -> u32 {
     1
 }
 
-#[expect(clippy::cast_possible_truncation, reason = "We remain within bounds")]
 fn heuristic(_map: &Grid<Cell>, current: Coordinates, goal: Coordinates) -> u32 {
-    (current.row_index.abs_diff(goal.row_index) + current.column_index.abs_diff(goal.column_index))
-        as u32
+    u32::try_from(
+        current.row_index.abs_diff(goal.row_index)
+            + current.column_index.abs_diff(goal.column_index),
+    )
+    .expect("Grid distance fits in `u32`")
 }
 
 fn reconstruct_path<'l1, 'l2>(
@@ -234,7 +236,8 @@ fn parse_input(input: &str) -> Vec<(usize, usize)> {
 fn fall_bytes(input: &str, size: usize, take: usize) -> PartSolution {
     let falling_bytes = parse_input(input);
 
-    let mut grid = Grid::new(vec![vec![Cell::Empty; size]; size]);
+    let mut grid = Grid::new(vec![vec![Cell::Empty; size]; size])
+        .unwrap_or_else(|_| panic!("Row length differs"));
 
     for &(x, y) in falling_bytes.iter().take(take) {
         grid[y][x] = Cell::Corrupted;
@@ -249,7 +252,8 @@ fn fall_bytes(input: &str, size: usize, take: usize) -> PartSolution {
 fn fall_bytes_until(input: &str, size: usize) -> PartSolution {
     let falling_bytes = parse_input(input);
 
-    let mut grid = Grid::new(vec![vec![Cell::Empty; size]; size]);
+    let mut grid = Grid::new(vec![vec![Cell::Empty; size]; size])
+        .unwrap_or_else(|_| panic!("Row length differs"));
 
     for (x, y) in falling_bytes {
         grid[y][x] = Cell::Corrupted;
@@ -275,42 +279,37 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
+        use advent_of_code_2024::shared::solution::read_file_examples;
+        use advent_of_code_2024::test_part_1;
 
-        use crate::{DAY, Solution, fall_bytes};
+        use crate::{DAY, fall_bytes};
 
         #[test]
         fn outcome() {
-            assert_eq!(416, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(416);
         }
 
         #[test]
         fn example() {
-            assert_eq!(22, fall_bytes(&read_file("examples", &DAY), 7, 12));
+            assert_eq!(22, fall_bytes(&read_file_examples(&DAY), 7, 12));
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::solution::read_file;
-        use advent_of_code_2024::shared::{PartSolution, Parts as _};
+        use advent_of_code_2024::shared::PartSolution;
+        use advent_of_code_2024::shared::solution::read_file_examples;
+        use advent_of_code_2024::test_part_2;
 
-        use crate::{DAY, Solution, fall_bytes_until};
+        use crate::{DAY, fall_bytes_until};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                PartSolution::String("50,23".into()),
-                (Solution {}).part_2(&read_file("inputs", &DAY))
-            );
+            test_part_2!(PartSolution::String("50,23".into()));
         }
 
         #[test]
         fn example() {
-            assert_eq!(
-                fall_bytes_until(&read_file("examples", &DAY), 7),
-                "6,1".into()
-            );
+            assert_eq!(fall_bytes_until(&read_file_examples(&DAY), 7), "6,1".into());
         }
     }
 }

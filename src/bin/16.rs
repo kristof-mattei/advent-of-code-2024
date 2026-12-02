@@ -184,13 +184,13 @@ struct JourneyWithCost {
     cost: u64,
 }
 
-impl std::cmp::Ord for JourneyWithCost {
+impl Ord for JourneyWithCost {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         self.cost.cmp(&other.cost).reverse()
     }
 }
 
-impl std::cmp::PartialOrd for JourneyWithCost {
+impl PartialOrd for JourneyWithCost {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         Some(self.cmp(other))
     }
@@ -199,7 +199,7 @@ impl std::cmp::PartialOrd for JourneyWithCost {
 fn calculate_cost(input: &str) -> PartSolution {
     let parsed = parse_input(input);
 
-    let grid = Grid::new(parsed);
+    let grid = Grid::new(parsed).unwrap_or_else(|_| panic!("Row length differs"));
 
     let start: Coordinates = grid
         .row_column_index_value_iter()
@@ -265,7 +265,7 @@ fn calculate_cost(input: &str) -> PartSolution {
 fn count_all_points_on_lowest_cost_paths(input: &str) -> PartSolution {
     let parsed = parse_input(input);
 
-    let grid = Grid::new(parsed);
+    let grid = Grid::new(parsed).unwrap_or_else(|_| panic!("Row length differs"));
 
     let start: Coordinates = grid
         .row_column_index_value_iter()
@@ -353,58 +353,40 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(109_496, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(109_496);
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                7036,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_1!(7036, 1);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                11048,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_1!(11048, 2);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(551, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(551);
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                45,
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_2!(45, 1);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                64,
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_2!(64, 2);
         }
     }
 }

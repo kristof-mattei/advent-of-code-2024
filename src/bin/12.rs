@@ -21,7 +21,7 @@ fn parse_input(input: &str) -> Grid<Cell> {
         .map(|line| line.chars().map(Cell).collect::<Vec<Cell>>())
         .collect::<Vec<Vec<Cell>>>();
 
-    Grid::new(v)
+    Grid::new(v).unwrap_or_else(|_| panic!("Row length differs"))
 }
 
 fn calculate_straights(input: &str) -> PartSolution {
@@ -161,58 +161,40 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(1_573_474, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(1_573_474);
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                140,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_1!(140, 1);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                772,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_1!(772, 2);
         }
 
         #[test]
         fn example_3() {
-            assert_eq!(
-                1930,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 3))
-            );
+            test_example_part_1!(1930, 3);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(966_476, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(966_476);
         }
 
         #[test]
         fn example_3() {
-            assert_eq!(
-                1206,
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 3))
-            );
+            test_example_part_2!(1206, 3);
         }
     }
 }

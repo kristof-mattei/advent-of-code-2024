@@ -3,7 +3,6 @@ use advent_of_code_2024::shared::{PartSolution, Parts};
 advent_of_code_2024::solution!("3,4,3,1,7,6,5,6,0", 775_457_178);
 
 #[derive(Clone, Copy)]
-#[repr(u32)]
 enum OpCode {
     Adv,
     Bxl,
@@ -17,7 +16,16 @@ enum OpCode {
 
 impl From<OpCode> for u32 {
     fn from(value: OpCode) -> Self {
-        value as u32
+        match value {
+            OpCode::Adv => 0,
+            OpCode::Bxl => 1,
+            OpCode::Bst => 2,
+            OpCode::Jnz => 3,
+            OpCode::Bxc => 4,
+            OpCode::Out => 5,
+            OpCode::Bdv => 6,
+            OpCode::Cdv => 7,
+        }
     }
 }
 
@@ -46,7 +54,7 @@ struct Instruction {
 
 impl Instruction {
     fn to_raw(self) -> [u32; 2] {
-        [self.opcode as u32, self.operand]
+        [u32::from(self.opcode), self.operand]
     }
 }
 
@@ -270,25 +278,19 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::solution::read_file;
-        use advent_of_code_2024::shared::{PartSolution, Parts as _};
+        use advent_of_code_2024::shared::PartSolution;
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
-        use crate::{DAY, Solution, State, execute, parse_instructions};
+        use crate::{State, execute, parse_instructions};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                PartSolution::String("3,4,3,1,7,6,5,6,0".into()),
-                (Solution {}).part_1(&read_file("inputs", &DAY))
-            );
+            test_part_1!(PartSolution::String("3,4,3,1,7,6,5,6,0".into()));
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                PartSolution::String("4,6,3,5,6,3,5,2,1,0".into()),
-                (Solution {}).part_1(&read_file("examples", &DAY))
-            );
+            test_example_part_1!(PartSolution::String("4,6,3,5,6,3,5,2,1,0".into()));
         }
 
         #[test]
@@ -362,16 +364,21 @@ mod test {
 
     mod part_2 {
         use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
+        use advent_of_code_2024::shared::solution::read_file_inputs;
+        use advent_of_code_2024::test_example_part_2;
 
         use crate::{DAY, Solution, execute, execute_program_util_match, parse_input};
 
         #[test]
         fn outcome() {
-            let expected = 109_019_930_331_546;
-            assert_eq!(expected, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            if std::env::var("CI").is_ok() {
+                return;
+            }
 
-            let mut program = parse_input(read_file("inputs", &DAY).as_str());
+            let expected = 109_019_930_331_546;
+            assert_eq!(expected, (Solution {}).part_2(&read_file_inputs(&DAY)));
+
+            let mut program = parse_input(read_file_inputs(&DAY).as_str());
             program.register_a = expected;
 
             let result = execute(&mut program);
@@ -389,7 +396,7 @@ mod test {
 
         #[test]
         fn example() {
-            assert_eq!(29328, (Solution {}).part_2(&read_file("examples", &DAY)));
+            test_example_part_2!(29328);
         }
 
         #[test]

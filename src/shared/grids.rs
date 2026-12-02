@@ -5,7 +5,9 @@ use std::cmp::PartialEq;
 use std::ops::Index;
 use std::slice::Iter;
 
-#[derive(PartialEq, Eq, Debug)]
+use hashbrown::HashSet;
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
 pub enum HorizontalVerticalDirection {
     Up,
     Right,
@@ -13,7 +15,20 @@ pub enum HorizontalVerticalDirection {
     Left,
 }
 
-#[derive(PartialEq, Eq, Debug)]
+impl std::ops::Not for HorizontalVerticalDirection {
+    type Output = Self;
+
+    fn not(self) -> Self::Output {
+        match self {
+            Self::Up => Self::Down,
+            Self::Right => Self::Left,
+            Self::Down => Self::Up,
+            Self::Left => Self::Right,
+        }
+    }
+}
+
+#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
 pub enum HorizontalVerticalDiagonalDirection {
     Up,
     UpRight,
@@ -25,20 +40,38 @@ pub enum HorizontalVerticalDiagonalDirection {
     UpLeft,
 }
 
-type HorizontalVerticalNeighbors<T> = Vec<((T, T), HorizontalVerticalDirection)>;
-type HorizontalVerticalDiagonalNeighbors<T> = Vec<((T, T), HorizontalVerticalDiagonalDirection)>;
+impl std::ops::Not for HorizontalVerticalDiagonalDirection {
+    type Output = Self;
+
+    fn not(self) -> Self::Output {
+        match self {
+            Self::Up => Self::Down,
+            Self::UpRight => Self::DownLeft,
+            Self::Right => Self::Left,
+            Self::DownRight => Self::UpLeft,
+            Self::Down => Self::Up,
+            Self::DownLeft => Self::UpRight,
+            Self::Left => Self::Right,
+            Self::UpLeft => Self::DownRight,
+        }
+    }
+}
+
+type HorizontalVerticalNeighbors<T> = HashSet<((T, T), HorizontalVerticalDirection)>;
+type HorizontalVerticalDiagonalNeighbors<T> =
+    HashSet<((T, T), HorizontalVerticalDiagonalDirection)>;
 
 pub trait Neighbors {
     type Index: GridIndex;
 
-    /// Gets the horizontal and vertical neighbors
+    /// Gets the horizontal and vertical neighbors.
     fn hv_neighbors(
         &self,
         row_index: Self::Index,
         column_index: Self::Index,
     ) -> HorizontalVerticalNeighbors<Self::Index>;
 
-    /// Gets the horizontal, vertical, and diagonal neighbors
+    /// Gets the horizontal, vertical, and diagonal neighbors.
     fn hvd_neighbors(
         &self,
         row_index: Self::Index,
@@ -280,6 +313,8 @@ where
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
+
     #[test]
     fn test() {
         let first: Vec<char> = vec!['a', 'b', 'c'];

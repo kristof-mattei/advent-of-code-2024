@@ -40,7 +40,7 @@ fn parse_into_grid_and_group_antennas(input: &str) -> Parsed {
         })
         .collect::<Vec<Vec<Cell>>>();
 
-    let grid = Grid::new(parsed);
+    let grid = Grid::new(parsed).unwrap_or_else(|_| panic!("Row length differs"));
 
     let mut antennas: HashMap<char, Vec<(usize, usize)>> = HashMap::new();
 
@@ -147,8 +147,7 @@ fn count_antinodes(input: &str, times: Times) -> PartSolution {
 }
 
 const fn checked_signed_diff(lhs: usize, rhs: usize) -> Option<isize> {
-    #[expect(clippy::cast_possible_wrap, reason = "We remain within boundaries")]
-    let result = lhs.wrapping_sub(rhs) as isize;
+    let result = lhs.wrapping_sub(rhs).cast_signed();
     let overflow = (lhs >= rhs) == (result < 0);
 
     if !overflow {
@@ -184,20 +183,18 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution, checked_signed_diff};
+        use crate::checked_signed_diff;
 
         #[test]
         fn outcome() {
-            assert_eq!(381, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(381);
         }
 
         #[test]
         fn example() {
-            assert_eq!(14, (Solution {}).part_1(&read_file("examples", &DAY)));
+            test_example_part_1!(14);
         }
 
         #[test]
@@ -207,19 +204,16 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(1184, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(1184);
         }
 
         #[test]
         fn example() {
-            assert_eq!(34, (Solution {}).part_2(&read_file("examples", &DAY)));
+            test_example_part_2!(34);
         }
     }
 }

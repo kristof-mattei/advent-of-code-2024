@@ -1,6 +1,5 @@
 use std::cell::RefCell;
 use std::collections::VecDeque;
-use std::option::Option;
 use std::rc::Rc;
 
 #[derive(Debug, PartialEq, Eq)]
@@ -63,7 +62,7 @@ impl<T> Node<T> {
 #[must_use]
 pub fn vec_eq<T>(left: Vec<T>, mut right: Vec<T>) -> bool
 where
-    T: std::cmp::Eq,
+    T: Eq,
 {
     if left.len() != right.len() {
         return false;
@@ -82,7 +81,7 @@ where
 
 pub fn sort_vec_of_vec<T>(vec: &mut [Vec<T>])
 where
-    T: std::cmp::Ord,
+    T: Ord,
 {
     for inner_v in &mut *vec {
         inner_v.sort_unstable();
@@ -106,7 +105,7 @@ impl Side {
     }
 }
 
-/// Converts a slice of &[Option<T>] to a Binary tree
+/// Converts a slice of &[Option<T>] to a Binary tree.
 ///
 /// # Examples
 ///
@@ -120,7 +119,7 @@ impl Side {
 ///
 /// # Panics
 ///
-/// Panics if cannot borrow Rc
+/// Panics if cannot borrow Rc.
 #[must_use]
 pub fn to_bt<T: Copy>(input: &[Option<T>]) -> Option<Rc<RefCell<Node<T>>>> {
     if input.is_empty() {
@@ -160,7 +159,7 @@ pub fn to_bt<T: Copy>(input: &[Option<T>]) -> Option<Rc<RefCell<Node<T>>>> {
     root
 }
 
-/// Converts a Binary tree to a flat representation
+/// Converts a Binary tree to a flat representation.
 ///
 /// # Examples
 ///
@@ -174,7 +173,7 @@ pub fn to_bt<T: Copy>(input: &[Option<T>]) -> Option<Rc<RefCell<Node<T>>>> {
 ///
 /// # Panics
 ///
-/// Panics if cannot borrow Rc
+/// Panics if cannot borrow Rc.
 #[must_use]
 pub fn from_bt<T: Copy>(root: Option<Rc<RefCell<Node<T>>>>) -> Vec<Option<T>> {
     if root.is_none() {
@@ -213,6 +212,7 @@ pub fn tn<T>(
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
 
     use crate::shared::tree::{NodeIterator, tn, to_bt};
 
