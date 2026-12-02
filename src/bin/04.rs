@@ -12,7 +12,8 @@ fn count_xmas(input: &str) -> PartSolution {
             .lines()
             .map(|line| line.chars().collect::<Vec<char>>())
             .collect::<Vec<Vec<char>>>(),
-    );
+    )
+    .unwrap_or_else(|_| panic!("Row length differs"));
 
     let mut solution = 0;
 
@@ -22,7 +23,7 @@ fn count_xmas(input: &str) -> PartSolution {
             let neighbors = g.hvd_neighbors(row_index, column_index);
 
             for ((_, _), direction) in neighbors {
-                if is_merry(&g, row_index, column_index, &direction, &['M', 'A', 'S']) {
+                if is_merry(&g, row_index, column_index, direction, &['M', 'A', 'S']) {
                     solution += 1;
                 }
             }
@@ -36,7 +37,7 @@ fn is_merry(
     grid: &Grid<char>,
     row_index: usize,
     column_index: usize,
-    direction: &HorizontalVerticalDiagonalDirection,
+    direction: HorizontalVerticalDiagonalDirection,
     to_match: &[char],
 ) -> bool {
     if to_match.is_empty() {
@@ -47,7 +48,7 @@ fn is_merry(
         follow(grid, row_index, column_index, direction)
         && grid[row_index][column_index] == to_match[0]
     {
-        return is_merry(grid, row_index, column_index, &direction, &to_match[1..]);
+        return is_merry(grid, row_index, column_index, direction, &to_match[1..]);
     }
 
     false
@@ -57,7 +58,7 @@ fn follow(
     grid: &Grid<char>,
     row_index: usize,
     column_index: usize,
-    direction: &HorizontalVerticalDiagonalDirection,
+    direction: HorizontalVerticalDiagonalDirection,
 ) -> Option<(usize, usize, HorizontalVerticalDiagonalDirection)> {
     let up = row_index.checked_sub(1);
     let down = {
@@ -73,7 +74,7 @@ fn follow(
         (right < grid.get_column_length()).then_some(right)
     };
 
-    match *direction {
+    match direction {
         HorizontalVerticalDiagonalDirection::Up => {
             up.map(|up| (up, column_index, HorizontalVerticalDiagonalDirection::Up))
         },
@@ -127,7 +128,8 @@ fn count_max_as_x(input: &str) -> PartSolution {
             .lines()
             .map(|line| line.chars().collect::<Vec<char>>())
             .collect::<Vec<Vec<char>>>(),
-    );
+    )
+    .unwrap_or_else(|_| panic!("Row length differs"));
 
     let mut solution = 0;
 
@@ -192,36 +194,30 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(2447, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(2447);
         }
 
         #[test]
         fn example() {
-            assert_eq!(18, (Solution {}).part_1(&read_file("examples", &DAY)));
+            test_example_part_1!(18);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(1868, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(1868);
         }
 
         #[test]
         fn example() {
-            assert_eq!(9, (Solution {}).part_2(&read_file("examples", &DAY)));
+            test_example_part_2!(9);
         }
     }
 }

@@ -86,9 +86,9 @@ struct Journey {
     cost: u64,
 }
 
-impl std::cmp::Eq for Journey {}
+impl Eq for Journey {}
 
-impl std::cmp::PartialEq for Journey {
+impl PartialEq for Journey {
     fn eq(&self, other: &Self) -> bool {
         self.coordinates == other.coordinates
     }
@@ -104,13 +104,13 @@ impl std::fmt::Debug for Journey {
     }
 }
 
-impl std::cmp::Ord for Journey {
+impl Ord for Journey {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         self.cost.cmp(&other.cost).reverse()
     }
 }
 
-impl std::cmp::PartialOrd for Journey {
+impl PartialOrd for Journey {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         Some(self.cmp(other))
     }
@@ -325,42 +325,30 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(134_120, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(134_120);
         }
 
         #[test]
         fn example() {
-            assert_eq!(126_384, (Solution {}).part_1(&read_file("examples", &DAY)));
+            test_example_part_1!(126_384);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                167_389_793_580_400_usize,
-                (Solution {}).part_2(&read_file("inputs", &DAY))
-            );
+            test_part_2!(167_389_793_580_400_usize);
         }
 
         #[test]
         fn example() {
-            assert_eq!(
-                154_115_708_116_294_usize,
-                (Solution {}).part_2(&read_file("examples", &DAY))
-            );
+            test_example_part_2!(154_115_708_116_294_usize);
         }
     }
 }

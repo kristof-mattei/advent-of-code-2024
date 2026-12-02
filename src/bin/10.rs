@@ -22,6 +22,7 @@ fn parse_input(input: &str) -> Grid<Cell> {
             })
             .collect::<Vec<Vec<Cell>>>(),
     )
+    .unwrap_or_else(|_| panic!("Row length differs"))
 }
 
 fn count_longest_paths(input: &str) -> PartSolution {
@@ -127,66 +128,45 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(674_usize, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(674_usize);
         }
 
         #[test]
         fn example() {
-            assert_eq!(
-                2,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_1!(2, 1);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                4,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_1!(4, 2);
         }
 
         #[test]
         fn example_3() {
-            assert_eq!(
-                3,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 3))
-            );
+            test_example_part_1!(3, 3);
         }
 
         #[test]
         fn example_4() {
-            assert_eq!(
-                36,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 4))
-            );
+            test_example_part_1!(36, 4);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(1372_u32, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(1372_u32);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                13,
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_2!(13, 2);
         }
     }
 }

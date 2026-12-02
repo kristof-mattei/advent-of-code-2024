@@ -16,8 +16,7 @@ struct Instruction {
     operator: Operator,
 }
 
-#[derive(Copy, Clone, Hash, PartialEq, Eq, Debug)]
-#[repr(usize)]
+#[derive(Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord, Debug)]
 enum Operator {
     And = 0,
     Or = 1,
@@ -88,7 +87,7 @@ fn parse_instruction_line(line: &str) -> Instruction {
     let pieces: [String; 4] = line
         .split([' ', '-', '>'])
         .filter(|piece| !piece.is_empty())
-        .map(ToString::to_string)
+        .map(str::to_owned)
         .collect::<Vec<_>>()
         .try_into()
         .unwrap();
@@ -191,7 +190,7 @@ fn flip_wires(input: &str) -> PartSolution {
     let (max_z, mut map) = build_reverse_map(&instructions);
 
     for (_, instructions) in &mut map {
-        instructions.sort_by_key(|i| (i.operator) as usize);
+        instructions.sort_by_key(|i| i.operator);
     }
 
     let mut incorrect_outputs = HashSet::new();
@@ -310,56 +309,38 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                55_544_677_167_336_u64,
-                (Solution {}).part_1(&read_file("inputs", &DAY))
-            );
+            test_part_1!(55_544_677_167_336_u64);
         }
 
         #[test]
         fn example_1() {
-            assert_eq!(
-                4,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 1))
-            );
+            test_example_part_1!(4, 1);
         }
 
         #[test]
         fn example_2() {
-            assert_eq!(
-                2024,
-                (Solution {}).part_1(&read_file_part("examples", &DAY, 2))
-            );
+            test_example_part_1!(2024, 2);
         }
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::solution::{read_file, read_file_part};
-        use advent_of_code_2024::shared::{PartSolution, Parts as _};
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::shared::PartSolution;
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(
-                PartSolution::String("gsd,kth,qnf,tbt,vpm,z12,z26,z32".into()),
-                (Solution {}).part_2(&read_file("inputs", &DAY))
-            );
+            test_part_2!(PartSolution::String(
+                "gsd,kth,qnf,tbt,vpm,z12,z26,z32".into()
+            ));
         }
 
         #[test]
         fn example_3() {
-            assert_eq!(
-                PartSolution::String("z01,z02,z03,z04".into()),
-                (Solution {}).part_2(&read_file_part("examples", &DAY, 3))
-            );
+            test_example_part_2!(PartSolution::String("z01,z02,z03,z04".into()), 3);
         }
     }
 }

@@ -212,19 +212,16 @@ mod test {
     mod part_1 {
         use std::collections::BTreeSet;
 
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
-            assert_eq!(4281, (Solution {}).part_1(&read_file("inputs", &DAY)));
+            test_part_1!(4281);
         }
 
         #[test]
         fn example() {
-            assert_eq!(143, (Solution {}).part_1(&read_file("examples", &DAY)));
+            test_example_part_1!(143);
         }
 
         #[test]
@@ -234,19 +231,16 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file;
-
-        use crate::{DAY, Solution};
+        use advent_of_code_2024::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
-            assert_eq!(5466, (Solution {}).part_2(&read_file("inputs", &DAY)));
+            test_part_2!(5466);
         }
 
         #[test]
         fn example() {
-            assert_eq!(123, (Solution {}).part_2(&read_file("examples", &DAY)));
+            test_example_part_2!(123);
         }
     }
 }
