@@ -18,7 +18,6 @@ errorlens
 grcov
 headgreen
 idents
-incoorporated
 kjanat
 kristof
 lintian
@@ -30,12 +29,10 @@ multiplatform
 nextest
 nexts
 oras
-parenteses
 pathbuf
 pkgs
 postprocessors
 profraw
-purposfully
 pyflakes
 qlty
 qltysh
@@ -46,7 +43,6 @@ retags
 rustflags
 samply
 sccache
-similiarity
 skopeo
 skopeo's
 slurpfile

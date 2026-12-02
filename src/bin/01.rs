@@ -48,13 +48,13 @@ fn calculate_similarity(input: &str) -> PartSolution {
         map_r.entry(r).and_modify(|v| *v += 1).or_insert(1);
     }
 
-    let mut similiarity = 0;
+    let mut similarity = 0;
 
     for (number, count) in map_l {
-        similiarity += number * count * map_r.get(&number).copied().unwrap_or(0);
+        similarity += number * count * map_r.get(&number).copied().unwrap_or(0);
     }
 
-    PartSolution::U32(similiarity)
+    PartSolution::U32(similarity)
 }
 
 impl Parts for Solution {

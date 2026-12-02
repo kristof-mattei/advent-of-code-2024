@@ -13,7 +13,7 @@ fn find_muls(input: &str) -> PartSolution {
     for line in lines {
         const MUL: &str = "mul(";
         const COMMA: char = ',';
-        const CLOSING_PARENTESES: char = ')';
+        const CLOSING_PARENTHESIS: char = ')';
 
         for (mul_offset, _) in line.match_indices(MUL) {
             let after_mul = mul_offset + MUL.len();
@@ -30,15 +30,15 @@ fn find_muls(input: &str) -> PartSolution {
 
             let after_comma = after_mul + comma_offset + 1;
 
-            let Some(closing_parenteses_offset @ 1..=3) =
-                line[after_comma..].find(CLOSING_PARENTESES)
+            let Some(closing_parenthesis_offset @ 1..=3) =
+                line[after_comma..].find(CLOSING_PARENTHESIS)
             else {
                 continue;
             };
 
             // validate all are numbers
             let Ok(right) =
-                line[after_comma..after_comma + closing_parenteses_offset].parse::<u32>()
+                line[after_comma..after_comma + closing_parenthesis_offset].parse::<u32>()
             else {
                 continue;
             };
