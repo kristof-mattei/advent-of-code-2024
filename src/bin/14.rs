@@ -1,9 +1,9 @@
 use std::sync::LazyLock;
 
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use regex::Regex;
 
-advent_of_code_2024::solution!(214_400_550, 8149);
+advent_of_code::solution!(214_400_550, 8149);
 
 static ROBOT_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"p=(\d+),(\d+) v=(-?\d+),(-?\d+)").unwrap());
@@ -195,8 +195,8 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::solution::read_file_examples;
-        use advent_of_code_2024::test_part_1;
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::test_part_1;
 
         use crate::{DAY, calculate_safety_factor};
 
@@ -215,7 +215,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::test_part_2;
+        use advent_of_code::test_part_2;
 
         #[test]
         fn outcome() {

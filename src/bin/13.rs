@@ -1,9 +1,9 @@
 use std::sync::LazyLock;
 
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use regex::Regex;
 
-advent_of_code_2024::solution!(29522, 101_214_869_433_312_u64);
+advent_of_code::solution!(29522, 101_214_869_433_312_u64);
 
 static PRIZE_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"Prize: X=(\d+), Y=(\d+)").unwrap());
@@ -146,7 +146,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -160,7 +160,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

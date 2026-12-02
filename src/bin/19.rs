@@ -1,7 +1,7 @@
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2024::solution!(272, 1_041_529_704_688_380_u64);
+advent_of_code::solution!(272, 1_041_529_704_688_380_u64);
 
 fn count_possible_towels(input: &str) -> PartSolution {
     let (designs, wanted_towels) = parse_input(input);
@@ -88,7 +88,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -102,7 +102,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
