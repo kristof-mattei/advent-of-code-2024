@@ -5,7 +5,7 @@ use advent_of_code::grids::GridIter as _;
 use advent_of_code::grids::grid::Grid;
 use advent_of_code::{PartSolution, Parts};
 
-advent_of_code::solution!(1_497_888);
+advent_of_code::solution!(1_497_888, 1_522_420);
 
 #[derive(PartialEq, Eq, Clone, Copy)]
 enum Direction {

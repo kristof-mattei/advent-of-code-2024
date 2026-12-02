@@ -5,7 +5,7 @@ use advent_of_code::grids::grid::Grid;
 use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code::solution!();
+advent_of_code::solution!(416, "50,23");
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Cell {
