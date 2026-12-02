@@ -1,7 +1,7 @@
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2024::solution!(17_262_627_539_u64, 1986);
+advent_of_code::solution!(17_262_627_539_u64, 1986);
 
 fn parse_input(input: &str) -> Vec<u64> {
     input
@@ -134,7 +134,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         use crate::{calculate_new_secret, mix, prune};
 
@@ -176,7 +176,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         use crate::calculate_banana_price_combos;
 

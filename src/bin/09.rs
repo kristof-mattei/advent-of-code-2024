@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2024::solution!(6_359_213_660_505_u64, 6_381_624_803_796_u64);
+advent_of_code::solution!(6_359_213_660_505_u64, 6_381_624_803_796_u64);
 
 struct File(u64, u64);
 
@@ -223,7 +223,7 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -237,7 +237,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

@@ -1,9 +1,9 @@
-use advent_of_code_2024::shared::grids::GridIter as _;
-use advent_of_code_2024::shared::grids::grid::Grid;
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::grids::GridIter as _;
+use advent_of_code::grids::grid::Grid;
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashSet;
 
-advent_of_code_2024::solution!(4973, 1482);
+advent_of_code::solution!(4973, 1482);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Cell {
@@ -460,7 +460,7 @@ impl Parts for Solution {
 mod test {
 
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -474,7 +474,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

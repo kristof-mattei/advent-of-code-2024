@@ -1,10 +1,10 @@
 use std::collections::BinaryHeap;
 use std::sync::LazyLock;
 
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2024::solution!(134_120, 167_389_793_580_400_usize);
+advent_of_code::solution!(134_120, 167_389_793_580_400_usize);
 
 type KeypadPaths = LazyLock<HashMap<(char, char), Vec<Vec<char>>>>;
 
@@ -325,7 +325,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -339,7 +339,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

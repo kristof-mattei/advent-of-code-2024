@@ -1,6 +1,6 @@
-use advent_of_code_2024::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2024::solution!("3,4,3,1,7,6,5,6,0", 775_457_178);
+advent_of_code::solution!("3,4,3,1,7,6,5,6,0", 775_457_178);
 
 #[derive(Clone, Copy)]
 enum OpCode {
@@ -278,8 +278,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2024::shared::PartSolution;
-        use advent_of_code_2024::{test_example_part_1, test_part_1};
+        use advent_of_code::{PartSolution, test_example_part_1, test_part_1};
 
         use crate::{State, execute, parse_instructions};
 
@@ -363,9 +362,8 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2024::shared::Parts as _;
-        use advent_of_code_2024::shared::solution::read_file_inputs;
-        use advent_of_code_2024::test_example_part_2;
+        use advent_of_code::solution::read_file_inputs;
+        use advent_of_code::{Parts as _, test_example_part_2};
 
         use crate::{DAY, Solution, execute, execute_program_util_match, parse_input};
 
