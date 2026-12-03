@@ -62,14 +62,14 @@ fn follow(
     let down = {
         let down = row_index + 1;
 
-        (down < grid.get_row_length()).then_some(down)
+        (down < grid.get_row_count()).then_some(down)
     };
 
     let left = column_index.checked_sub(1);
     let right = {
         let right = column_index + 1;
 
-        (right < grid.get_column_length()).then_some(right)
+        (right < grid.get_column_count()).then_some(right)
     };
 
     match direction {
@@ -151,10 +151,10 @@ fn count_max_as_x(input: &str) -> PartSolution {
                     if let (Some(row_index), Some(column_index)) = (
                         row_index
                             .checked_add_signed(mod_x)
-                            .filter(|&r| r < g.get_row_length()),
+                            .filter(|&r| r < g.get_row_count()),
                         column_index
                             .checked_add_signed(mod_y)
-                            .filter(|&c| c < g.get_column_length()),
+                            .filter(|&c| c < g.get_column_count()),
                     ) {
                         // there is a value there
                         if g[row_index][column_index] == expected_value {

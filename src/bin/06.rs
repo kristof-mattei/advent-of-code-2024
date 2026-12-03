@@ -141,9 +141,8 @@ fn travel(
             // if empty, move, update grid and return
             // if obstacle, rotate, invoke self
 
-            if let Some(new_guard_column_index) = (guard_column_index + 1
-                < grid.get_column_length())
-            .then_some(guard_column_index + 1)
+            if let Some(new_guard_column_index) =
+                (guard_column_index + 1 < grid.get_column_count()).then_some(guard_column_index + 1)
             {
                 if matches!(
                     grid[guard_row_index][new_guard_column_index],
@@ -170,7 +169,7 @@ fn travel(
             // if obstacle, rotate, invoke self
 
             if let Some(new_guard_row_index) =
-                (guard_row_index + 1 < grid.get_row_length()).then_some(guard_row_index + 1)
+                (guard_row_index + 1 < grid.get_row_count()).then_some(guard_row_index + 1)
             {
                 if matches!(
                     grid[new_guard_row_index][guard_column_index],
@@ -276,7 +275,7 @@ fn travel_trace(
             // if obstacle, rotate, invoke self
 
             let mut new_guard_column_index = guard_column_index;
-            while new_guard_column_index + 1 < grid.get_column_length() {
+            while new_guard_column_index + 1 < grid.get_column_count() {
                 new_guard_column_index += 1;
 
                 if matches!(
@@ -308,7 +307,7 @@ fn travel_trace(
             // if obstacle, rotate, invoke self
 
             let mut new_guard_row_index = guard_row_index;
-            while new_guard_row_index + 1 < grid.get_row_length() {
+            while new_guard_row_index + 1 < grid.get_row_count() {
                 new_guard_row_index += 1;
                 if matches!(
                     grid[new_guard_row_index][guard_column_index],

@@ -132,8 +132,8 @@ enum Direction {
 
 impl Direction {
     fn apply<T>(self, grid: &Grid<T>, row_column_index: Coordinates) -> Option<Coordinates> {
-        let row_limit = grid.get_row_length();
-        let column_limit = grid.get_column_length();
+        let row_limit = grid.get_row_count();
+        let column_limit = grid.get_column_count();
 
         let Coordinates {
             row_index,
