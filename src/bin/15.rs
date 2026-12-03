@@ -171,8 +171,8 @@ fn move_robot(grid: &mut Grid<Cell>, moves: &[Direction]) {
 
         let next_robot_position = direction.next_position(
             robot_position,
-            grid.get_row_length(),
-            grid.get_column_length(),
+            grid.get_row_count(),
+            grid.get_column_count(),
         );
 
         let Some(next_robot_position) = next_robot_position else {
@@ -192,7 +192,7 @@ fn move_robot(grid: &mut Grid<Cell>, moves: &[Direction]) {
                 let mut next = next_robot_position;
 
                 while let Some(next_next) =
-                    direction.next_position(next, grid.get_row_length(), grid.get_column_length())
+                    direction.next_position(next, grid.get_row_count(), grid.get_column_count())
                 {
                     match grid[next_next.0][next_next.1] {
                         Cell::Box => {
@@ -329,8 +329,8 @@ fn move_robot_doubled_grid(grid: &mut Grid<DoubledCell>, moves: &[Direction]) {
     for direction in moves {
         let next_robot_position = direction.next_position(
             robot_position,
-            grid.get_row_length(),
-            grid.get_column_length(),
+            grid.get_row_count(),
+            grid.get_column_count(),
         );
 
         let Some(next_robot_position) = next_robot_position else {
@@ -467,15 +467,11 @@ fn calculate_up_down_moves(
 
     // can we move both pieces in the direction?
     let (Some(left_moved), Some(right_moved)) = (
-        direction.next_position(
-            original_left,
-            grid.get_row_length(),
-            grid.get_column_length(),
-        ),
+        direction.next_position(original_left, grid.get_row_count(), grid.get_column_count()),
         direction.next_position(
             original_right,
-            grid.get_row_length(),
-            grid.get_column_length(),
+            grid.get_row_count(),
+            grid.get_column_count(),
         ),
     ) else {
         return None;
@@ -549,8 +545,8 @@ fn calculate_left_right_moves(
 
     while let Some(next_block_piece_position) = direction.next_double_position(
         block_piece_position,
-        grid.get_row_length(),
-        grid.get_column_length(),
+        grid.get_row_count(),
+        grid.get_column_count(),
     ) {
         match grid[next_block_piece_position.0][next_block_piece_position.1] {
             DoubledCell::Empty => {
